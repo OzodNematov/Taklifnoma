@@ -1,0 +1,563 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taklifnoma</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: sans-serif;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+/* 🎬 video fon */
+video {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+}
+
+/* qoraytirish */
+.overlay {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.6);
+  z-index: -1;
+}
+
+.section {
+  padding: 60px 20px;
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+
+.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+h1 {
+  font-size: 28px;
+}
+
+h2 {
+  font-size: 22px;
+}
+
+/* tugma */
+.btn {
+  padding: 12px 25px;
+  background: white;
+  color: black;
+  border-radius: 30px;
+  text-decoration: none;
+  display: inline-block;
+  margin-top: 20px;
+}
+
+/* countdown box */
+.timer-box {
+  font-size: 20px;
+  margin-top: 20px;
+}
+
+/* RSVP */
+input {
+  padding: 10px;
+  width: 80%;
+  border-radius: 10px;
+  border: none;
+  margin-top: 10px;
+}
+
+.calendar {
+  text-align: center;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 8px;
+  margin-top: 20px;
+}
+
+.calendar-grid div {
+  padding: 10px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.1);
+}
+
+/* ❤️ 28 sana */
+.heart-day {
+  background: #ff4d6d;
+  color: white;
+  font-weight: bold;
+  animation: pulse 1.3s infinite;
+}
+
+/* yurak urish animatsiya */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* ❤️ 28 */
+.heart-day {
+  background: #ff4d6d;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  animation: pulse 1.5s infinite;
+}
+
+/* yurak urish */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* 💌 popup */
+#popup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+
+  display: none;
+  justify-content: center;
+  align-items: center;
+}
+
+.popup-content {
+  background: white;
+  color: black;
+  padding: 20px;
+  border-radius: 15px;
+  text-align: center;
+  animation: fadeIn 0.5s;
+}
+
+.popup-content button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 10px;
+}
+
+.heart, .confetti {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ❤️ yurak */
+.heart {
+  font-size: 20px;
+  animation: fly 3s linear forwards;
+}
+
+/* 🎉 konfetti */
+.confetti {
+  width: 8px;
+  height: 8px;
+  animation: fly 3s linear forwards;
+}
+
+/* 🔥 universal uchish animatsiya */
+@keyframes fly {
+  0% {
+    transform: translate(0, 0) rotate(0deg);
+    opacity: 1;
+  }
+  100% {
+    transform: translate(var(--x), var(--y)) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+/* 📦 kalendar box */
+.calendar-box {
+  background: rgba(255,255,255,0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 20px;
+  margin-top: 20px;
+}
+
+/* sarlavha */
+.cal-title {
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+/* grid */
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 10px;
+}
+
+/* hafta nomlari */
+.day-name {
+  font-size: 14px;
+  opacity: 0.7;
+}
+
+/* oddiy kun */
+.day {
+  padding: 12px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  transition: 0.3s;
+}
+
+/* hover */
+.day:hover {
+  background: rgba(255,255,255,0.2);
+  transform: scale(1.1);
+}
+
+/* ❤️ 28 */
+/* ❤️ 28 konteyner */
+.special {
+  position: relative;
+  background: linear-gradient(45deg, #ff4d6d, #ff8fab);
+  color: white;
+  cursor: pointer;
+
+  animation: pulse 1.5s infinite;
+  box-shadow: 0 0 20px rgba(255, 0, 47, 0.8);
+}
+
+/* ❤️ yurak */
+.special .heart {
+  position: absolute;
+  font-size: 22px;
+  top: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+/* 🔢 28 raqami */
+.special .date {
+  position: relative;
+  font-size: 14px;
+  font-weight: bold;
+  z-index: 2;
+}
+
+/* yurak urishi */
+@keyframes pulse {
+  0% { transform: scale(1); }
+  50% { transform: scale(1.2); }
+  100% { transform: scale(1); }
+}
+
+/* scrollni bloklash */
+body.no-scroll {
+  overflow: hidden;
+}
+
+.location {
+  text-align: center;
+}
+
+/* 🏛️ icon */
+.section.location .location-icon {
+  font-size: 60px;
+  width: 90px;
+  margin-bottom: 100px;
+  animation: floatIcon 1.5s ease-in-out infinite;
+}
+
+/* animatsiya (sekin suzadi) */
+@keyframes floatIcon {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+  100% { transform: translateY(0); }
+}
+
+/* manzil */
+.address {
+  font-size: 20px;
+  margin-top: 10px;
+  line-height: 1.5;
+  color: #ddd;
+  /* section markazda chiqsin */
+
+}
+
+.scroll-icon {
+  .scroll-icon {
+  font-size: 30px;
+  width: 60px;   /* kichraytiradi */
+  height: auto;
+  margin-top: 20px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- 🎬 video -->
+<video autoplay muted loop>
+  <source src="video.mp4" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+
+<!-- 💖 -->
+<div class="section">
+  <h1>🤍 Ozodbek & Sabina 🤍</h1>
+  <div class="scroll-icon">
+    <img src="icondownline2.png" class="scroll-icon">
+  </div>
+  <p>Pastga suring</p>
+</div>
+
+<div class="section">
+  <h1>Aziz va qadrdon insonimiz!</h1>
+  <p>Hayotimizdagi eng baxtli kunlardan biri - nikoh to'yimizni siz bilan nishonlashni niyat qildik.</p>
+  <p>Sizni Visol oqshomimizga lutfan taklif qilamiz!</p>
+  <p>Quvonchli kunimizda aziz mehmonimiz bo'lishingizni intizorlik bilan kutamiz.</p>
+</div>
+
+<div class="section calendar">
+  <h2 class="cal-title" id="calendarTitle">📅 Iyun 2026</h2>
+
+  <div class="calendar-box">
+    <div class="calendar-grid">
+
+      <!-- hafta -->
+      <div class="day-name">Du</div>
+      <div class="day-name">Se</div>
+      <div class="day-name">Ch</div>
+      <div class="day-name">Pa</div>
+      <div class="day-name">Ju</div>
+      <div class="day-name">Sh</div>
+      <div class="day-name">Ya</div>
+
+      <!-- sanalar -->
+      <div class="day">1</div><div class="day">2</div><div class="day">3</div>
+      <div class="day">4</div><div class="day">5</div><div class="day">6</div><div class="day">7</div>
+
+      <div class="day">8</div><div class="day">9</div><div class="day">10</div>
+      <div class="day">11</div><div class="day">12</div><div class="day">13</div><div class="day">14</div>
+
+      <div class="day">15</div><div class="day">16</div><div class="day">17</div>
+      <div class="day">18</div><div class="day">19</div><div class="day">20</div><div class="day">21</div>
+
+      <div class="day">22</div><div class="day">23</div><div class="day">24</div>
+      <div class="day">25</div><div class="day">26</div><div class="day">27</div>
+
+      <!-- ❤️ 28 -->
+      <div class="day special" onclick="openPopup()">
+  <span class="heart">❤️</span>
+  <span class="date">28</span>
+</div>
+
+      <div class="day">29</div><div class="day">30</div>
+
+    </div>
+  </div>
+</div>
+
+<!-- 💌 POPUP -->
+<div id="popup">
+  <div class="popup-content">
+    <h2>💖 To‘y kunimiz! 💖</h2>
+    <p>28-iyun 19:00 sizni kutamiz 😍</p>
+    <button onclick="closePopup()">Ok</button>
+    <div id="effects"></div>
+  </div>
+</div>
+
+<!-- 🎵 OVOZ -->
+<audio id="clickSound">
+  <source src="click.mp3" type="audio/mpeg">
+</audio>
+
+<div class="section location">
+  <img src="iconlocationhall.png" class="location-icon">
+
+  <h1>To‘y manzili</h1>
+
+  <p class="address">
+    Navoiy shahri, Горный universitet ro'parasi<br>
+    <h3>" Imperial Wedding Hall "</h3>
+  </p>
+
+  <a href="https://maps.app.goo.gl/EXLzGsM4qB9DMD74A" target="_blank" class="btn">
+    📍 Xaritada ochish
+  </a>
+</div>
+
+<!-- 📅 -->
+<div class="section">
+  <p> 28-iyun 2026 | 🕒 19:00</p>
+</div>
+
+<!-- ⏳ COUNTDOWN -->
+<div class="section">
+  <h2>Har bir lahzani intizorlik bilan sanayapmiz</h2>
+  <div class="timer-box" id="timer"></div>
+  <img src="iconrings.png" class="location-icon">
+</div>
+
+<div class="section">
+  <p> <h2>Alloh ularning qalbini sevgi ila birlashtirdi</h2></p>
+</div>
+
+<div class="section">
+  <div class="section" >
+  <p>Cavii's studio</p>
+  </div>
+</div>
+
+<!-- 🎵 musiqa -->
+<audio autoplay loop>
+  <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ⏳ countdown (SONIYA bilan)
+const weddingDate = new Date("June 28, 2026 19:00:00").getTime();
+
+setInterval(() => {
+  let now = new Date().getTime();
+  let diff = weddingDate - now;
+
+  if(diff < 0){
+    document.getElementById("timer").innerHTML = "🎉 To‘y boshlandi!";
+    return;
+  }
+
+  let d = Math.floor(diff / (1000*60*60*24));
+  let h = Math.floor((diff % (1000*60*60*24)) / (1000*60*60));
+  let m = Math.floor((diff % (1000*60*60)) / (1000*60));
+  let s = Math.floor((diff % (1000*60)) / 1000);
+
+  document.getElementById("timer").innerHTML =
+    d + " kun " +
+    h + " soat " +
+    m + " daqiqa " +
+    s + " soniya";
+}, 1000);
+
+// ✨ scroll animatsiya
+const sections = document.querySelectorAll(".section");
+
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    let top = window.scrollY;
+    let offset = sec.offsetTop - 400;
+
+    if(top > offset){
+      sec.classList.add("show");
+    }
+  });
+});
+
+// 💌 RSVP
+function send(){
+  alert(" Katta rahmat! Siz ro‘yxatdan o‘tdingiz, to'yda ko'rishguncha💖");
+}
+
+function openPopup(){
+  document.getElementById("popup").style.display = "flex";
+
+  // 🎵 ovoz
+  document.getElementById("clickSound").play();
+
+  // 📳 vibratsiya (faqat telefonda ishlaydi)
+  if(navigator.vibrate){
+    navigator.vibrate(200);
+  }
+
+  // 🔒 SCROLLNI BLOKLASH
+  document.body.classList.add("no-scroll");
+  startEffects();
+}
+
+function startEffects(){
+  const container = document.getElementById("effects");
+
+  for(let i=0; i<30; i++){
+
+    // ❤️ yurak
+    let heart = document.createElement("div");
+    heart.innerHTML = "❤️";
+    heart.classList.add("heart");
+
+    setRandomMotion(heart);
+
+    container.appendChild(heart);
+    setTimeout(() => heart.remove(), 3000);
+
+    // 🎉 konfetti
+    let conf = document.createElement("div");
+    conf.classList.add("confetti");
+    conf.style.background = randomColor();
+
+    setRandomMotion(conf);
+
+    container.appendChild(conf);
+    setTimeout(() => conf.remove(), 3000);
+  }
+}
+
+function setRandomMotion(el){
+  // boshlanish joyi (ekranning o‘rtasi)
+  el.style.left = "50%";
+  el.style.top = "50%";
+
+  // random yo‘nalish
+  let x = (Math.random() - 0.5) * 600; // chap/o‘ng
+  let y = (Math.random() - 0.5) * 600; // yuqori/past
+
+  el.style.setProperty("--x", x + "px");
+  el.style.setProperty("--y", y + "px");
+}
+
+function randomColor(){
+  const colors = ["#ff4d6d","#ffd166","#06d6a0","#118ab2","#ef476f"];
+  return colors[Math.floor(Math.random()*colors.length)];
+}
+
+function closePopup(){
+  document.getElementById("popup").style.display = "none";
+
+  // 🔓 SCROLLNI OCHISH
+  document.body.classList.remove("no-scroll");
+}
+
+// 📱 SAHIFA OCHILGANDA HAM KO‘RINSIN
+window.addEventListener("load", () => {
+  document.querySelectorAll(".section").forEach((sec, index) => {
+    
+    // faqat birinchi 2-3 section darrov chiqadi
+    if(index < 3){
+      sec.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>

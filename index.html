@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Taklifnoma</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: sans-serif;
+  overflow: hidden;
+}
+
+.overlay {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backdrop-filter: blur(5px);
+  background: rgba(0,0,0,0.4);
+}
+
+.box {
+  position: relative;
+  text-align: center;
+  color: white;
+  z-index: 2;
+  transition: transform 0.5s ease, opacity 0.5s ease;
+}
+.box.hide {
+  transform: scale(1.2);
+  opacity: 0;
+}
+
+.lock {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: 2px solid white;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: auto;
+  font-size: 30px;
+  cursor: pointer;
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 20px;
+}
+
+.bg {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+
+  background: url('bg.jpg') no-repeat center/cover;
+
+  filter: blur(8px);
+  transition: filter 1s ease;
+  z-index: -1;
+}
+
+/* ochilganda tiniqlashadi */
+.bg.clear {
+  filter: blur(0);
+}
+
+h1 {
+  font-size: 22px;
+  margin-bottom: 20px;
+  animation: fadeIn 2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+} 
+
+.lock {
+  transition: transform 0.3s ease;
+}
+
+.lock:hover {
+  transform: scale(1.1) rotate(10deg);
+}
+
+.lang-switch {
+  position: fixed;
+  top: 15px;
+  right: 15px;
+  z-index: 999;
+}
+
+.lang-switch button {
+  background: rgba(255,255,255,0.2);
+  border: none;
+  color: white;
+  padding: 6px 10px;
+  margin-left: 5px;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.lang-switch button:hover {
+  background: rgba(255,255,255,0.4);
+}
+</style>
+</head>
+
+<script>
+function setLang(lang){
+
+  if(lang === "uz"){
+    document.getElementById("title").innerText = "SIZGA TAKLIFNOMA KELDI";
+    document.getElementById("openText").innerText = "Qulfchani bosib, taklifnomani oching!";
+    document.getElementById("calendarTitle").innerText = "📅 Iyun 2026";
+  }
+
+  if(lang === "ru"){
+    document.getElementById("title").innerText = "ВАМ ПРИГЛАШЕНИЕ";
+    document.getElementById("openText").innerText = "Нажмите на замок, чтобы открыть приглашение!";
+    document.getElementById("calendarTitle").innerText = "📅 Июнь 2026";
+  }
+}
+</script>
+
+<body>
+<div class="lang-switch">
+  <button onclick="setLang('uz')">UZ</button>
+  <button onclick="setLang('ru')">RU</button>
+</div>
+
+<div class="bg"></div>
+<div class="overlay"></div>
+
+<div class="box">
+  <h1 id="title">SIZGA TAKLIFNOMA KELDI</h1>
+  <div class="lock" onclick="openInvite()">🔒</div>
+  <h3>👆🏻</h3>
+  <h3 id="openText">Qulfchani bosib, taklifnomani oching!</h3>
+</div>
+
+<script>
+function openInvite(){
+
+  // 🔓 lock animatsiya
+  document.querySelector(".box").classList.add("hide");
+  // ⏳ keyin o‘tadi
+  setTimeout(() => {
+    window.location.href = "home.html";
+  }, 1200);
+}
+</script>
+
+</body>
+</html>
